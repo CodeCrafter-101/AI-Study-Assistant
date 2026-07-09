@@ -1,0 +1,114 @@
+{% extends "study_base.html" %}
+
+{% block title %}
+Quiz Yourself
+{% endblock %}
+
+{% block page_title %}
+Quiz Yourself
+{% endblock %}
+
+{% block form %}
+
+{% if not questions %}
+
+<form action="/quiz" method="POST">
+
+    <label>Difficulty</label>
+
+    <select name="difficulty" required>
+
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+
+    </select>
+
+    <label>Number of Questions</label>
+
+    <input
+        type="number"
+        class="small-number"
+        name="num_questions"
+        value="5"
+        min="1"
+        max="20"
+        required
+    >
+
+    <label>Quiz Scope</label>
+
+    <select name="topic" required>
+
+        <option value="Entire PDF">
+            Entire PDF
+        </option>
+
+        {% for topic in topics %}
+
+        <option
+            value="{{ topic }}"
+            {% if selected_topic == topic %}selected{% endif %}
+        >
+            {{ topic }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <button type="submit">
+        Generate Quiz
+    </button>
+
+</form>
+
+{% endif %}
+
+
+{% if questions %}
+
+<form action="/check_quiz" method="POST">
+
+{% for question in questions %}
+
+{% set outer_index = loop.index0 %}
+
+<div class="question-card">
+
+    <h3>Question {{ loop.index }}</h3>
+
+    <p class="question-text">
+        {{ question.question }}
+    </p>
+
+    {% for option in question.options %}
+
+    <label class="option">
+
+        <input
+            type="radio"
+            name="q{{ outer_index }}"
+            value="{{ loop.index0 }}"
+            required
+        >
+
+        <span>{{ option }}</span>
+
+    </label>
+
+    {% endfor %}
+
+</div>
+
+{% endfor %}
+
+<button type="submit">
+    Submit Quiz
+</button>
+
+</form>
+
+{% endif %}
+
+{% endblock %}

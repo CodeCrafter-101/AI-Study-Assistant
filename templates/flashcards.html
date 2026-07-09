@@ -1,0 +1,274 @@
+{% extends "study_base.html" %}
+
+{% block title %}
+Flashcards
+{% endblock %}
+
+{% block page_title %}
+Study Flashcards
+{% endblock %}
+
+{% block form %}
+
+{% if not flashcards %}
+
+<form action="/flashcards" method="POST">
+
+    <label>Flashcard Scope</label>
+
+    <select name="topic" required>
+
+        <option value="Entire PDF">
+
+            Entire PDF
+
+        </option>
+
+        {% for topic in topics %}
+
+        <option
+            value="{{ topic }}"
+            {% if selected_topic == topic %}selected{% endif %}
+        >
+
+            {{ topic }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <label>Number of Flashcards</label>
+
+    <input
+        type="number"
+        name="num_cards"
+        value="10"
+        min="1"
+        max="20"
+        required
+    >
+
+    <br><br>
+
+    <button type="submit">
+
+        Generate Flashcards
+
+    </button>
+
+</form>
+
+{% endif %}
+
+
+
+{% if flashcards %}
+
+<div class="flashcard-wrapper">
+
+{% for card in flashcards %}
+
+<div
+    class="flashcard {% if not loop.first %}hidden-card{% endif %}"
+>
+
+    <div class="card-header">
+
+        <h2>
+
+            {{ card.topic }}
+
+        </h2>
+
+    </div>
+
+    <hr>
+
+    <div class="card-section">
+
+        <h4>
+
+        {% if loop.first %}
+        Definition
+        {% else %}
+        Explanation
+        {% endif %}
+
+        </h4>
+
+        <p>
+
+            {{ card.definition }}
+
+        </p>
+
+    </div>
+
+    <div class="card-section">
+
+        <h4>
+
+            Key Points
+
+        </h4>
+
+        <ul>
+
+            {% for point in card.key_points %}
+
+            <li>
+
+                {{ point }}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <div class="card-section">
+
+        <h4>
+
+            Example / Memory Tip
+
+        </h4>
+
+        <p>
+
+            {{ card.example }}
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+
+
+<div class="flashcard-nav">
+
+    <button
+        type="button"
+        onclick="previousCard()"
+    >
+
+        ◀ Previous
+
+    </button>
+
+    <span id="cardCounter">
+
+        1 / {{ flashcards|length }}
+
+    </span>
+
+    <button
+        type="button"
+        onclick="nextCard()"
+    >
+
+        Next ▶
+
+    </button>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+let currentCard = 0;
+
+const cards = document.querySelectorAll(".flashcard");
+
+const colors = [
+
+"#D8F0FF",
+"#FFE8C8",
+"#E2F8D8",
+"#F7DEFF",
+"#FFE1E1",
+"#FFF5BF",
+"#DDFBF3",
+"#E8E4FF",
+"#FFD9F0",
+"#DDF3FF"
+
+];
+
+cards.forEach((card,index)=>{
+
+    card.style.background = colors[index % colors.length];
+
+});
+
+function updateCards(){
+
+    cards.forEach((card,index)=>{
+
+        if(index===currentCard){
+
+            card.style.display="block";
+
+        }
+
+        else{
+
+            card.style.display="none";
+
+        }
+
+    });
+
+    document.getElementById("cardCounter").innerHTML=
+
+    (currentCard+1)
+
+    +" / "+
+
+    cards.length;
+
+}
+
+function nextCard(){
+
+    if(currentCard<cards.length-1){
+
+        currentCard++;
+
+        updateCards();
+
+    }
+
+}
+
+function previousCard(){
+
+    if(currentCard>0){
+
+        currentCard--;
+
+        updateCards();
+
+    }
+
+}
+
+updateCards();
+
+</script>
+
+{% endif %}
+
+{% endblock %}

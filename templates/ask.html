@@ -1,0 +1,38 @@
+{% extends "study_base.html" %}
+
+{% block title %}
+Ask Questions
+{% endblock %}
+
+{% block page_title %}
+Ask Questions
+{% endblock %}
+
+{% block page_description %}
+Ask anything from your uploaded PDF and receive an AI-generated answer.
+{% endblock %}
+
+{% block form %}
+
+<form action="/ask" method="POST" class="ask-form">
+
+    <label for="question">
+        Your Question
+    </label>
+
+    <input
+        id="question"
+        type="text"
+        name="question"
+        placeholder="e.g. What are the different types of Operating Systems?"
+        value="{{ question if question else '' }}"
+        required
+    >
+
+    <button type="submit">
+        Ask Question
+    </button>
+
+</form>
+
+{% endblock %}

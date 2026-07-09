@@ -1,0 +1,42 @@
+{% extends "study_base.html" %}
+
+{% block title %}
+Explain Concepts
+{% endblock %}
+
+{% block page_title %}
+Explain Concepts
+{% endblock %}
+
+{% block page_description %}
+Enter any topic from your uploaded PDF to receive a clear AI-generated explanation.
+{% endblock %}
+
+{% block form %}
+
+<form action="/explain" method="POST" class="ask-form">
+
+    <label for="topic">
+
+        Topic to Explain
+
+    </label>
+
+    <input
+        id="topic"
+        type="text"
+        name="topic"
+        placeholder="e.g. Operating System, Process Scheduling, Machine Learning..."
+        value="{{ topic if topic else '' }}"
+        required
+    >
+
+    <button type="submit">
+
+        Explain Concept
+
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "study_base.html" %}
+
+{% block title %}
+Quiz Results
+{% endblock %}
+
+{% block page_title %}
+Quiz Results
+{% endblock %}
+
+{% block form %}
+
+<div class="result-summary">
+
+    <h2>Your Score</h2>
+
+    <div class="score-circle">
+
+        {{ score }} / {{ total }}
+
+    </div>
+
+    {% set percentage = (score / total * 100)|round|int %}
+
+    <h3>
+
+        {% if percentage >= 80 %}
+            Excellent!
+        {% elif percentage >= 60 %}
+            Good Job!
+        {% elif percentage >= 40 %}
+            Keep Practicing!
+        {% else %}
+            Don't Give Up!
+        {% endif %}
+
+    </h3>
+
+</div>
+
+{% for result in results %}
+
+<div class="result-question">
+
+    <h3>Question {{ result.question_number }}</h3>
+
+    <p class="question-text">
+
+        {{ result.question }}
+
+    </p>
+
+    {% for option in result.options %}
+
+        {% if loop.index0 == result.correct_answer %}
+
+            <div class="correct-option">
+
+                ✅ {{ option }}
+
+            </div>
+
+        {% elif loop.index0 == result.user_answer and not result.correct %}
+
+            <div class="wrong-option">
+
+                ❌ {{ option }}
+
+            </div>
+
+        {% else %}
+
+            <div class="normal-option">
+
+                {{ option }}
+
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+    <div class="explanation-box">
+
+        <strong>💡 Explanation</strong>
+
+        <p>
+
+            {{ result.explanation }}
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+<a href="/quiz" class="retry-btn">
+
+    🔄 Try Another Quiz
+
+</a>
+
+{% endblock %}

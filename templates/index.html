@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Study Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📚 AI Study Assistant</h1>
+
+    <p class="subtitle">
+        Upload your study material and ask questions powered by RAG + LLM.
+    </p>
+
+    <!-- Upload PDF -->
+
+    <div class="card">
+
+        <h2>Upload PDF</h2>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="pdf_file"
+                accept=".pdf"
+                required
+            >
+
+            <button type="submit">
+                Upload
+            </button>
+
+        </form>
+
+        {% if upload_success %}
+
+        <div class="success">
+
+            ✅ PDF uploaded successfully.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Ask Question -->
+
+    <div class="card">
+
+        <h2>Ask Question</h2>
+
+        <form action="/ask" method="POST">
+
+            <input
+                type="text"
+                name="question"
+                placeholder="Ask anything from the uploaded PDF..."
+                required
+            >
+
+            <button type="submit">
+                Ask
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Explain Topic -->
+
+    <div class="card">
+
+        <h2>Explain Topic</h2>
+
+        <form action="/explain" method="POST">
+
+            <input
+                type="text"
+                name="topic"
+                placeholder="Enter a topic..."
+                required
+            >
+
+            <button type="submit">
+                Explain
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Error -->
+
+    {% if error %}
+
+    <div class="error">
+
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+    <!-- Answer -->
+
+    {% if answer %}
+
+    <div class="card">
+
+        <h2>Answer</h2>
+
+        <div class="answer">
+
+            {{ answer }}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- Explanation -->
+
+    {% if explanation %}
+
+    <div class="card">
+
+        <h2>Explanation</h2>
+
+        <div class="answer">
+
+            {{ explanation }}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- Sources -->
+
+    {% if sources %}
+
+    <div class="card">
+
+        <h2>Retrieved Chunks</h2>
+
+        {% for chunk in sources %}
+
+        <div class="source">
+
+            {{ chunk }}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>AI Study Assistant</h1>
+
+    <p>
+        Upload your study material and learn smarter with AI-powered
+        question answering, explanations, quizzes and flashcards.
+    </p>
+
+</section>
+
+{% if error %}
+
+<div class="error">
+
+    {{ error }}
+
+</div>
+
+{% endif %}
+
+{% if upload_success %}
+
+<div class="success">
+
+    <strong>PDF Uploaded Successfully!</strong><br>
+
+    {{ filename }}
+
+</div>
+
+{% endif %}
+
+<!-- ================= Upload ================= -->
+
+<section class="upload-section">
+
+    <div class="upload-card">
+
+        <h2>Upload Study Material</h2>
+
+        <p>
+            Select a PDF to unlock all AI study tools.
+        </p>
+
+        <form
+            action="/upload"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <input
+                type="file"
+                name="pdf_file"
+                accept=".pdf"
+                required
+            >
+
+            <button type="submit">
+                Upload PDF
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ================= Study Tools ================= -->
+
+{% if pdf_uploaded %}
+
+<h2 class="section-title">
+
+    Study Tools
+
+</h2>
+
+<div class="feature-grid">
+
+    <a href="/ask" class="feature-card">
+
+        <h3>Ask Questions</h3>
+
+        <p>
+            Ask anything from your uploaded notes and receive AI-powered answers.
+        </p>
+
+    </a>
+
+    <a href="/explain" class="feature-card">
+
+        <h3>Explain Concepts</h3>
+
+        <p>
+            Get simple explanations for difficult topics in seconds.
+        </p>
+
+    </a>
+
+    <a href="/quiz" class="feature-card">
+
+        <h3>Quiz Yourself</h3>
+
+        <p>
+            Test your knowledge with automatically generated quizzes.
+        </p>
+
+    </a>
+
+    <a href="/flashcards" class="feature-card">
+
+        <h3>Flashcards</h3>
+
+        <p>
+            Revise quickly using beautiful AI-generated flashcards.
+        </p>
+
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

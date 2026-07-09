@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="study-page">
+
+    <!-- ================= Header ================= -->
+
+    <div class="study-header">
+
+        <h1>
+
+            {% block page_title %}
+            {% endblock %}
+
+        </h1>
+
+        <p>
+
+            {% block page_description %}
+            Learn smarter with AI.
+            {% endblock %}
+
+        </p>
+
+    </div>
+
+    <!-- ================= Form ================= -->
+
+    <div class="study-box">
+
+        {% block form %}
+        {% endblock %}
+
+    </div>
+
+    <!-- ================= Answer ================= -->
+
+    {% if answer %}
+
+    <div class="answer-box">
+
+        <h2>
+
+            Answer
+
+        </h2>
+
+        <div class="answer">
+
+            {{ answer | replace('\n', '<br>') | safe }}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- ================= Explanation ================= -->
+
+    {% if explanation %}
+
+    <div class="answer-box">
+
+        <h2>
+
+            Explanation
+
+        </h2>
+
+        <div class="answer">
+
+            {{ explanation | replace('**','') | replace('\n', '<br>') | safe }}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- ================= Retrieved Context ================= -->
+
+    {% if sources %}
+
+    <div class="answer-box">
+
+        <h2>
+
+            Retrieved Context
+
+        </h2>
+
+        <div class="source-scroll">
+
+            {% for chunk in sources %}
+
+            <div class="source">
+
+                {{ chunk }}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- ================= Back Button ================= -->
+
+    <div class="back-home">
+
+        <a href="/" class="back-button">
+
+            ← Return to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
